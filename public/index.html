@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NODEJS服务器</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>NODEJS服务器</h1>
+      </header>
+
+      <main>
+        <h2>欢迎访问</h2>
+        <p>这是一个基于 Express + Rollup 构建的NODEJS服务器</p>
+        <button id="test-api">测试 API</button>
+        <div id="result"></div>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 NODEJS服务器</p>
+      </footer>
+    </div>
+
+    <script>
+      // 测试 API
+      document.getElementById('test-api').addEventListener('click', async () => {
+        try {
+          const response = await fetch('/api/test')
+          const data = await response.json()
+          document.getElementById('result').innerHTML = `<p>API 返回: ${JSON.stringify(data)}</p>`
+        } catch (error) {
+          document.getElementById('result').innerHTML =
+            `<p style="color: red;">错误: ${error.message}</p>`
+        }
+      })
+    </script>
+  </body>
+</html>
